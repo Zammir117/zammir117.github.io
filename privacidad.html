@@ -79,7 +79,7 @@
           datos personales</h1>
         <p class="mt-3 text-ink-soft">Aplicación móvil <strong class="text-ink">PettyPets</strong> (paquete <code
             class="rounded bg-white px-1.5 py-0.5 text-sm">co.pettypets.app</code>) · Última actualización: <strong
-            class="text-ink"><time datetime="2026-12-02">2 de diciembre de 2026</time></strong></p>
+            class="text-ink"><time datetime="2026-12-03">3 de diciembre de 2026</time></strong></p>
       </div>
     </div>
 
@@ -118,6 +118,10 @@
               <li><strong>Estadísticas:</strong> se envían estadísticas de uso y reportes de fallos
                 <strong>seudónimos</strong>, sin tu nombre, tu correo, nombres o fotos de mascotas ni lo que escribes.
                 Puedes apagarlas en Perfil.
+              </li>
+              <li><strong>Clima (opcional):</strong> si lo permites, la app usa tu <strong>ubicación aproximada</strong>
+                (unos 11 km, nunca la exacta) para consultar el pronóstico a MET Norway. Tu ubicación, tu ciudad y el
+                clima se guardan solo en tu celular. También puedes elegir tu ciudad o ajustar la temperatura a mano.
               </li>
               <li><strong>Sin anuncios:</strong> no vendemos tus datos, no hay librerías de publicidad y no usamos el
                 identificador de publicidad del celular.</li>
@@ -175,7 +179,8 @@
           <h3>3.1 Si usas el modo local (sin cuenta)</h3>
           <p>Todo lo que registras queda en el almacenamiento privado de la app en tu celular. No creamos una cuenta ni
             recibimos esos datos. Solo se envían las estadísticas y los reportes de fallos de la sección 3.7, si los
-            mantienes activados.</p>
+            mantienes activados, y la zona aproximada con la que se consulta el clima (sección 3.9), si usas esa
+            función.</p>
 
           <h3>3.2 Cuenta de Google (opcional)</h3>
           <p>Si inicias sesión o vinculas tu perfil con Google (mediante Google Sign-In y Firebase Authentication)
@@ -190,7 +195,7 @@
 
           <h3>3.3 Contenido que registras voluntariamente</h3>
           <ul>
-            <li><strong>Mascotas:</strong> nombre, especie, raza, sexo, fecha de nacimiento, peso, nivel de actividad,
+            <li><strong>Mascotas:</strong> nombre, especie, raza, sexo, fecha de nacimiento (y si es aproximada), peso, nivel de actividad,
               si está esterilizada, enlace de cría con su madre, alergias y condiciones o notas médicas (además de las
               medidas con cinta métrica si calculas el peso de un caballo).</li>
             <li><strong>Peso y condición corporal:</strong> historial de mediciones de peso y puntaje de condición
@@ -254,10 +259,13 @@
             cada comida, de vacunas y refuerzos, de recordatorios de peso y un resumen diario a las 9:00 a. m. Estas
             alarmas no pasan por ningún servidor de notificaciones. Cuando otro miembro del hogar registra una dosis o
             una comida, tu celular genera el aviso “ya se la dieron” a partir de los datos sincronizados del hogar.
+            La alerta de calor de las 6:30 a. m. también se arma en tu celular, con el último pronóstico guardado.
             PettyPets no usa Firebase Cloud Messaging ni otro servicio de notificaciones remotas.</p>
           <p>Permisos de Android que usa la app: notificaciones, alarmas exactas (lo concedes en Ajustes › Alarmas y
-            recordatorios), reprogramar alarmas al reiniciar el celular, acceso a internet y estado de la red.
-            <strong>No pide ubicación, contactos, micrófono, cámara ni acceso a todos tus archivos.</strong>
+            recordatorios), reprogramar alarmas al reiniciar el celular, acceso a internet, estado de la red y, solo si
+            lo concedes, <strong>ubicación aproximada</strong> para el clima (sección 3.9).
+            <strong>No pide ubicación precisa ni en segundo plano, contactos, micrófono, cámara ni acceso a todos tus
+              archivos.</strong>
           </p>
 
           <h3>3.7 Estadísticas de uso y reportes de fallos (Firebase Analytics y Crashlytics)</h3>
@@ -269,16 +277,19 @@
             <li><strong>Identificadores técnicos:</strong> identificador de instancia de la app y de instalación de
               Firebase.</li>
             <li><strong>Datos del dispositivo y de la app:</strong> modelo del teléfono, versión de Android, versión de
-              la app, idioma y una ubicación aproximada (país o región) que Google deduce de la dirección IP. PettyPets
-              no pide la ubicación del dispositivo.</li>
+              la app, idioma y una ubicación aproximada (país o región) que Google deduce de la dirección IP. La
+              ubicación que usa el clima nunca se envía a Analytics ni a Crashlytics.</li>
             <li><strong>Uso de la app:</strong> pantallas visitadas y tiempo de uso, inicio de sesión (Google o local) y
               acciones generales como “se registró una mascota”, “se registró una vacuna”, “se auditó una dosis”, “se
               sirvió una comida”, “se consultó el semáforo”, “se abrió el carné QR”, “se tocó un producto de la Tienda”,
               crear, unirse o salir de un hogar, activar o desactivar un módulo, responder a permisos de notificación o
-              enviar la notificación de prueba, y ver, saltar o probar tarjetas de “Novedades”.</li>
+              enviar la notificación de prueba, ver, saltar o probar tarjetas de “Novedades”, consultar el clima, cambiar
+              su modo, responder al permiso de ubicación y recibir la alerta de calor.</li>
             <li><strong>Categorías técnicas asociadas a esas acciones:</strong> especie, raza del catálogo, unidad de
               peso, veredicto del auditor de vacunas, color del semáforo, categoría de producto, etapa de vida, tipo de
-              permiso o resultado del aviso de prueba, versión e identificador técnico de la tarjeta de “Novedades”.
+              permiso o resultado del aviso de prueba, versión e identificador técnico de la tarjeta de “Novedades”,
+              resultado de la consulta del clima (con éxito o con error, de la red o guardado), modo del clima
+              (automático, ciudad o manual) y nivel de la alerta de calor.
               También el tipo de cuenta, si tienes un hogar compartido, la cantidad de mascotas (0, 1 o 2 o más), la
               especie principal y si los avisos indispensables están activos.</li>
             <li><strong>Reportes de fallos:</strong> cuándo y dónde se cerró la app, el tipo de error y el estado
@@ -290,7 +301,7 @@
           <div class="callout-info">
             <p class="!mt-0"><strong>Nunca se envían en la telemetría:</strong> tu nombre, tu correo, los nombres o
               fotos de tus mascotas, sus alergias o notas médicas, el texto que escribes (ni siquiera lo que buscas en
-              el semáforo) ni el código de tu hogar. No usamos el identificador de publicidad del teléfono y la
+              el semáforo), el código de tu hogar, tu ubicación ni la ciudad que elijas. No usamos el identificador de publicidad del teléfono y la
               recolección está desactivada en las versiones de prueba.</p>
             <p><strong>Cómo desactivarla:</strong> en la app, ve a <strong>Perfil → “Unidades, moneda y privacidad” →
                 “Compartir estadísticas anónimas de uso”</strong>. Al apagarlo se detienen al instante Analytics y
@@ -303,11 +314,30 @@
             comunica con Firebase, Google recibe una verificación de integridad de la app y del dispositivo. No incluye
             tu contenido.</p>
 
-          <h3>3.9 Datos que no tratamos</h3>
-          <p>PettyPets no recopila contraseñas, datos de pago, ubicación precisa, contactos, mensajes, audio ni datos de
+          <h3 id="clima">3.9 Clima y ubicación aproximada (MET Norway)</h3>
+          <p>Si lo permites, PettyPets usa la <strong>ubicación aproximada</strong> de tu celular (nunca la exacta)
+            para mostrarte el clima de tu zona y consejos para tus mascotas. Antes de usarla, redondeamos las
+            coordenadas a un decimal: un área de unos 11 km. Con ese dato consultamos el pronóstico a <strong>MET
+              Norway</strong> (Instituto Meteorológico de Noruega). Si en lugar del permiso eliges una ciudad de la
+            lista, se consultan las coordenadas redondeadas de esa ciudad.</p>
+          <p>Como en cualquier conexión a internet, MET Norway recibe la <strong>dirección IP de tu celular</strong>, las
+            <strong>coordenadas redondeadas</strong> y el nombre y la versión de la app, y los trata según sus propias
+            políticas (<a href="https://docs.api.met.no/doc/TermsOfService" rel="noopener">términos de la API</a> y <a
+              href="https://www.met.no/en/About-us/privacy" rel="noopener">política de privacidad de MET Norway</a>).
+            No le enviamos tu nombre, tu correo ni datos de tus mascotas.</p>
+          <p>Tu ubicación, la ciudad que elijas y el clima se guardan <strong>solo en tu celular</strong>: no se guardan
+            en nuestra nube, no se sincronizan con el hogar, no se incluyen en la copia de seguridad y no se usan para
+            publicidad ni analítica. La alerta de calor usa el pronóstico ya guardado, sin volver a consultar la red.</p>
+          <p><strong>Es opcional.</strong> Si no das el permiso, puedes elegir tu ciudad de una lista o ajustar la
+            temperatura a mano, y la app funciona igual. Puedes retirar el permiso en cualquier momento desde los
+            ajustes de Android, o cambiar el modo en <strong>Perfil › Clima y ubicación</strong>. Datos del clima: MET
+            Norway, licencia CC BY 4.0. Coordenadas de las ciudades: GeoNames, licencia CC BY 4.0.</p>
+
+          <h3>3.10 Datos que no tratamos</h3>
+          <p>PettyPets no recopila contraseñas, datos de pago, ubicación precisa ni en segundo plano, contactos, mensajes, audio ni datos de
             salud de personas. La app no incluye pagos ni compras dentro de la app.</p>
 
-          <h3>3.10 Resumen por tipo de dato</h3>
+          <h3>3.11 Resumen por tipo de dato</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -363,6 +393,12 @@
                   <td>Google ML Kit</td>
                 </tr>
                 <tr>
+                  <td>Ubicación aproximada (redondeada a unos 11 km) o ciudad elegida, para el clima</td>
+                  <td>Sí, solo las coordenadas redondeadas y la IP, a MET Norway al consultar el pronóstico</td>
+                  <td>Sí (ciudad o temperatura manual)</td>
+                  <td>Solo en el celular; MET Norway recibe la consulta</td>
+                </tr>
+                <tr>
                   <td>Verificación de integridad</td>
                   <td>Sí, cuando la app se comunica con Firebase</td>
                   <td>No (es una medida de seguridad)</td>
@@ -413,6 +449,11 @@
                   <td>Recordar cómo quieres usar la app.</td>
                 </tr>
                 <tr>
+                  <td>Ubicación aproximada o ciudad elegida</td>
+                  <td>Consultar el pronóstico de tu zona, adaptar los consejos de agua, paseos y calor de tus mascotas y
+                    armar la alerta de calor. Los consejos se calculan dentro de tu celular.</td>
+                </tr>
+                <tr>
                   <td>Estadísticas de uso</td>
                   <td>Entender qué funciones se usan, medir la retención y mejorar la app.</td>
                 </tr>
@@ -442,7 +483,7 @@
             autorizas a tratar tus datos para las finalidades de esta política. Esta política está disponible en la
             pantalla de inicio de sesión y en Perfil, y en este sitio web.</p>
           <p>Puedes revocar la autorización en cualquier momento: apaga las estadísticas en Perfil, sal del hogar
-            compartido o elimina tu cuenta. La revocación no afecta el tratamiento hecho antes de ella.</p>
+            compartido, retira el permiso de ubicación o elimina tu cuenta. La revocación no afecta el tratamiento hecho antes de ella.</p>
           <p>Los datos de tus mascotas no son datos sensibles de personas. Aun así, los tratamos con las mismas medidas
             de seguridad.</p>
         </section>
@@ -485,6 +526,11 @@
             <li><a href="https://firebase.google.com/support/privacy" rel="noopener">Privacidad y seguridad en
                 Firebase</a></li>
           </ul>
+          <p><strong>Clima:</strong> si usas el clima automático o eliges una ciudad, la consulta del pronóstico llega a
+            <strong>MET Norway</strong> (Instituto Meteorológico de Noruega), en <strong>Noruega</strong>. MET Norway
+            no es un encargado nuestro: es un servicio público que trata la dirección IP y las coordenadas redondeadas
+            según sus propias políticas (sección 3.9). Al activar esta función autorizas esa transmisión
+            internacional.</p>
           <p>No compartimos tus datos personales con otros terceros, salvo que una autoridad competente lo exija
             conforme a la ley.</p>
         </section>
@@ -517,6 +563,11 @@
                   <td>Datos en tu celular</td>
                   <td>Hasta que los borres, elimines tu cuenta o desinstales la app (salvo el indicador local de la
                     última versión vista de “Novedades”, sin datos personales, que se borra al desinstalar la app).</td>
+                </tr>
+                <tr>
+                  <td>Ubicación aproximada, ciudad elegida y clima guardado</td>
+                  <td>Solo en tu celular. El pronóstico se reemplaza en cada consulta; todo se borra al eliminar tu cuenta
+                    o al desinstalar la app. Lo que MET Norway conserve de cada consulta depende de sus políticas.</td>
                 </tr>
                 <tr>
                   <td>Cuenta de Firebase y datos del hogar en Firestore</td>
@@ -603,7 +654,7 @@
             página con su fecha de actualización. Si el cambio es importante (por ejemplo, nuevos tipos de datos, nuevas
             finalidades, publicidad o un cambio de responsable), te lo informaremos dentro de la app antes de que entre
             en vigor.</p>
-          <p><strong>Vigencia:</strong> esta versión rige desde el <time datetime="2026-12-02">2 de diciembre de
+          <p><strong>Vigencia:</strong> esta versión rige desde el <time datetime="2026-12-03">3 de diciembre de
               2026</time>.</p>
         </section>
 
